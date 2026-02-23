@@ -4,7 +4,8 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Services", href: "#services" },
-  { label: "Pourquoi DELK", href: "#why" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Technologies", href: "#tech" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -15,7 +16,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between">
         <a href="#" className="text-xl font-black tracking-tight text-foreground">
-          DELK<span className="text-primary">.</span>
+          Technowle<span className="text-primary">.</span>
         </a>
 
         {/* Desktop */}
