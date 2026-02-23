@@ -41,7 +41,7 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto mb-10 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            Applications web, applications mobiles, sites vitrines — DELK
+            Applications web, applications mobiles, sites vitrines — Technowle
             transforme vos idées en produits performants et élégants.
           </motion.p>
 

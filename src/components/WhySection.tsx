@@ -39,7 +39,7 @@ const WhySection = () => {
             // pourquoi nous
           </span>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Pourquoi choisir DELK ?
+            Pourquoi choisir Technowle ?
           </h2>
           <p className="text-base text-muted-foreground">
             On ne livre pas juste du code — on livre des produits qui font la différence.
