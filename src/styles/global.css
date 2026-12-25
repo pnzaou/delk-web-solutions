@@ -1,0 +1,361 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 60% 25%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 220 20% 92%;
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 12 80% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 60% 25%;
+
+    --radius: 0.75rem;
+
+    --hero-bg: 220 35% 12%;
+    --hero-foreground: 40 33% 98%;
+    --hero-muted: 220 20% 70%;
+
+    --section-alt: 220 20% 96%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 40 33% 98%;
+    --card: 220 30% 12%;
+    --card-foreground: 40 33% 98%;
+    --popover: 220 30% 12%;
+    --popover-foreground: 40 33% 98%;
+    --primary: 12 80% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 12 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 12 80% 60%;
+    --hero-bg: 220 35% 6%;
+    --hero-foreground: 40 33% 98%;
+    --hero-muted: 220 15% 55%;
+    --section-alt: 220 25% 10%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Animations
+   Remplacent framer-motion : tout est en CSS, aucun JS d'animation
+   n'est envoyé au navigateur.
+   ─────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* --- Apparition au scroll ---------------------------------------------
+     Le contenu est visible par défaut. La classe `js` n'est posée sur <html>
+     que si JavaScript tourne, donc sans JS (et pour un crawler qui lirait le
+     CSS) rien n'est jamais masqué.                                        */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0s);
+    will-change: opacity, transform;
+  }
+
+  .js .reveal-left {
+    transform: translateX(-30px);
+  }
+
+  .js .reveal-right {
+    transform: translateX(30px);
+  }
+
+  .js .reveal-scale {
+    transform: scale(0.9);
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* --- Dérive des formes décoratives et des blobs ------------------------
+     Un seul jeu de keyframes, paramétré par variables CSS, pour éviter
+     d'écrire une animation par forme.                                     */
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(var(--r, 0deg)) scale(1);
+    }
+    50% {
+      transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r2, var(--r, 0deg)))
+        scale(var(--s, 1));
+    }
+  }
+
+  .drift {
+    animation: drift var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: var(--op-min, 0.7);
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes steam {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: var(--op-min, 0.5);
+    }
+    50% {
+      transform: translateY(-4px);
+      opacity: 0.1;
+    }
+  }
+
+  /* Les groupes SVG animés portent déjà un transform d'attribut : on anime
+     un groupe interne pour ne pas l'écraser, et on cale l'origine sur la
+     boîte de l'élément plutôt que sur le viewBox entier. */
+  .svg-anim {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* --- Entrée du hero ----------------------------------------------------
+     Joué une seule fois au chargement, sans attendre le JS.               */
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes enter-scale {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .enter-up {
+    animation: enter-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .enter-scale {
+    animation: enter-scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  /* --- Accordéon « Voir plus » (balise <details> native) ------------------ */
+  @keyframes accordion-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .accordion-content {
+    animation: accordion-open 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* --- Bouton « remonter en haut » --------------------------------------- */
+  .scroll-top {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .scroll-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Respecte le réglage système « réduire les animations » : on neutralise
+   tout mouvement, mais le contenu reste visible. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Chorégraphie d'entrée de l'illustration du hero (desktop)
+   Le plateau monte, l'écran s'allume, les lignes de code
+   s'écrivent, puis les cartes flottantes apparaissent.
+   ─────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Origines de transformation pour les éléments SVG : sans `fill-box`,
+     une mise à l'échelle se ferait depuis l'origine du viewBox entier. */
+  .svg-anim-left {
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  .svg-anim-bottom {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* L'écran s'allume en grandissant depuis son pied */
+  @keyframes screen-wake {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Chaque ligne de code se déroule depuis la marge gauche */
+  @keyframes line-type {
+    from {
+      opacity: 0;
+      transform: scaleX(0.15);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Les cartes flottantes arrivent avec un léger rebond */
+  @keyframes card-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

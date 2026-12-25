@@ -1,0 +1,216 @@
+---
+/**
+ * Géométrie : le plateau du bureau est à y=380. Tout ce qui est posé dessus
+ * (pied de l'écran, clavier, souris, tasse) a donc son bord inférieur à 380 —
+ * c'est ce qui manquait avant, l'écran flottait 26 unités au-dessus du plateau.
+ *
+ * Animation : une chorégraphie d'entrée jouée une fois au chargement, puis des
+ * boucles d'ambiance. Les éléments qui cumulent les deux sont imbriqués (un <g>
+ * pour l'entrée, un <g> interne pour la boucle) afin que les deux transformations
+ * ne s'écrasent pas.
+ */
+const DESK_TOP = 380;
+
+const lineNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const lineNumbersWide = [10, 11, 12, 13];
+const keysLeft = [0, 1, 2, 3];
+
+/** Entrée + pulsation d'ambiance pour un bloc de lignes de code. */
+const codeLine = (index: number, pulseDuration: number, opMin: number) => {
+  const typeDelay = 0.55 + index * 0.12;
+  return `--op-min:${opMin};animation:line-type 0.45s cubic-bezier(0.22,1,0.36,1) ${typeDelay}s both, pulse-soft ${pulseDuration}s ease-in-out ${typeDelay + 0.9}s infinite`;
+};
+---
+
+<svg
+  viewBox="0 0 600 520"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class="w-full max-w-xl"
+  role="img"
+  aria-label="Illustration d'un développeur travaillant devant un écran de code"
+>
+  <ellipse
+    class="drift svg-anim"
+    style="--s:1.04;--r2:2deg;--dur:8s;--delay:0.3s"
+    cx="300" cy="280" rx="240" ry="220"
+    fill="hsl(12, 80%, 60%)" opacity="0.08"></ellipse>
+
+  <!-- Bureau : plateau + piétement, montent ensemble à l'ouverture -->
+  <g style="animation:rise 0.6s cubic-bezier(0.22,1,0.36,1) both">
+    <rect x="80" y={DESK_TOP} width="440" height="12" rx="6" fill="hsl(220, 40%, 25%)"></rect>
+    <rect x="84" y={DESK_TOP} width="432" height="4" rx="2" fill="hsl(220, 32%, 33%)"></rect>
+    <rect x="120" y="392" width="10" height="60" rx="3" fill="hsl(220, 35%, 30%)"></rect>
+    <rect x="470" y="392" width="10" height="60" rx="3" fill="hsl(220, 35%, 30%)"></rect>
+  </g>
+
+  <!-- Écran et son pied : le pied descend jusqu'au plateau (366 + 14 = 380) -->
+  <g class="svg-anim-bottom" style="animation:screen-wake 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both">
+    <rect x="290" y="312" width="20" height="54" rx="3" fill="hsl(220, 30%, 40%)"></rect>
+    <rect x="272" y="366" width="56" height="14" rx="4" fill="hsl(220, 38%, 24%)"></rect>
+    <circle cx="300" cy="330" r="4" fill="hsl(220, 40%, 28%)"></circle>
+
+    <rect x="140" y="100" width="320" height="215" rx="14" fill="hsl(220, 50%, 18%)" stroke="hsl(220, 40%, 28%)" stroke-width="3"></rect>
+    <rect x="155" y="115" width="290" height="180" rx="6" fill="hsl(220, 55%, 12%)"></rect>
+
+    <rect x="155" y="115" width="290" height="22" rx="6" fill="hsl(220, 45%, 20%)"></rect>
+    <rect x="165" y="121" width="45" height="10" rx="3" fill="hsl(220, 40%, 28%)"></rect>
+    <rect x="215" y="121" width="55" height="10" rx="3" fill="hsl(220, 55%, 12%)"></rect>
+    <rect x="275" y="121" width="40" height="10" rx="3" fill="hsl(220, 40%, 28%)"></rect>
+    <circle cx="420" cy="126" r="3.5" fill="hsl(0, 70%, 60%)"></circle>
+    <circle cx="432" cy="126" r="3.5" fill="hsl(45, 80%, 55%)"></circle>
+
+    {lineNumbers.map((n) => (
+      <text x="165" y={145 + n * 11} font-size="7" fill="hsl(220, 30%, 40%)" font-family="monospace">{n}</text>
+    ))}
+    {lineNumbersWide.map((n) => (
+      <text x="162" y={145 + n * 11} font-size="7" fill="hsl(220, 30%, 40%)" font-family="monospace">{n}</text>
+    ))}
+
+    <g class="svg-anim-left" style={codeLine(0, 3, 0.7)}>
+      <rect x="182" y="146" width="38" height="7" rx="2" fill="hsl(280, 65%, 65%)"></rect>
+      <rect x="224" y="146" width="50" height="7" rx="2" fill="hsl(40, 80%, 65%)"></rect>
+      <rect x="278" y="146" width="28" height="7" rx="2" fill="hsl(280, 65%, 65%)"></rect>
+      <rect x="310" y="146" width="42" height="7" rx="2" fill="hsl(120, 50%, 55%)"></rect>
+    </g>
+
+    <g class="svg-anim-left" style={codeLine(1, 3.5, 0.6)}>
+      <rect x="182" y="157" width="30" height="7" rx="2" fill="hsl(200, 70%, 65%)"></rect>
+      <rect x="216" y="157" width="55" height="7" rx="2" fill="hsl(50, 75%, 60%)"></rect>
+      <rect x="275" y="157" width="14" height="7" rx="2" fill="hsl(0, 0%, 65%)"></rect>
+      <rect x="293" y="157" width="20" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="317" y="157" width="38" height="7" rx="2" fill="hsl(120, 50%, 55%)"></rect>
+    </g>
+
+    <g class="svg-anim-left" style={codeLine(2, 4, 0.65)}>
+      <rect x="182" y="168" width="48" height="7" rx="2" fill="hsl(280, 65%, 65%)"></rect>
+      <rect x="234" y="168" width="60" height="7" rx="2" fill="hsl(50, 75%, 60%)"></rect>
+      <rect x="298" y="168" width="10" height="7" rx="2" fill="hsl(0, 0%, 65%)"></rect>
+      <rect x="195" y="179" width="38" height="7" rx="2" fill="hsl(280, 65%, 65%)"></rect>
+      <rect x="237" y="179" width="8" height="7" rx="2" fill="hsl(50, 75%, 60%)"></rect>
+      <rect x="208" y="190" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="222" y="190" width="22" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="248" y="190" width="55" height="7" rx="2" fill="hsl(120, 50%, 55%)"></rect>
+      <rect x="307" y="190" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+    </g>
+
+    <g class="svg-anim-left" style={codeLine(3, 3.8, 0.7)}>
+      <rect x="220" y="201" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="234" y="201" width="16" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="254" y="201" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="268" y="201" width="70" height="7" rx="2" fill="hsl(0, 0%, 75%)"></rect>
+      <rect x="342" y="201" width="18" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="220" y="212" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="234" y="212" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="248" y="212" width="45" height="7" rx="2" fill="hsl(200, 70%, 65%)"></rect>
+      <rect x="297" y="212" width="10" height="7" rx="2" fill="hsl(0, 0%, 65%)"></rect>
+      <rect x="311" y="212" width="90" height="7" rx="2" fill="hsl(0, 0%, 75%)"></rect>
+      <rect x="220" y="223" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="234" y="223" width="38" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="276" y="223" width="48" height="7" rx="2" fill="hsl(120, 50%, 55%)"></rect>
+      <rect x="232" y="234" width="80" height="7" rx="2" fill="hsl(0, 0%, 75%)"></rect>
+    </g>
+
+    <g class="svg-anim-left" style={codeLine(4, 4.2, 0.6)}>
+      <rect x="220" y="245" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="234" y="245" width="44" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="282" y="245" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="208" y="256" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="222" y="256" width="28" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="254" y="256" width="10" height="7" rx="2" fill="hsl(12, 80%, 60%)"></rect>
+      <rect x="195" y="267" width="8" height="7" rx="2" fill="hsl(50, 75%, 60%)"></rect>
+      <rect x="182" y="278" width="8" height="7" rx="2" fill="hsl(0, 0%, 65%)"></rect>
+    </g>
+
+    <!-- Le curseur ne se met à clignoter qu'une fois les lignes écrites -->
+    <rect x="194" y="278" width="2" height="8" fill="hsl(0, 0%, 85%)"
+      style="animation:blink 1s step-end 1.5s infinite both"></rect>
+  </g>
+
+  <!-- Posés sur le plateau : bord inférieur exactement à y=380 -->
+  <g style="animation:rise 0.5s cubic-bezier(0.22,1,0.36,1) 0.25s both">
+    <rect x="200" y="370" width="200" height="10" rx="4" fill="hsl(220, 35%, 30%)"></rect>
+    {keysLeft.map((i) => (
+      <rect x={205 + i * 17} y="372" width="14" height="5" rx="1.5" fill="hsl(220, 30%, 38%)"></rect>
+    ))}
+    <rect x="273" y="372" width="50" height="5" rx="1.5" fill="hsl(220, 30%, 38%)"></rect>
+    {keysLeft.map((i) => (
+      <rect x={326 + i * 17} y="372" width="14" height="5" rx="1.5" fill="hsl(220, 30%, 38%)"></rect>
+    ))}
+
+    <ellipse cx="462" cy="372" rx="14" ry="8" fill="hsl(220, 35%, 30%)"></ellipse>
+
+    <g transform="translate(100, 350)">
+      <rect x="0" y="6" width="22" height="24" rx="4" fill="hsl(12, 75%, 55%)"></rect>
+      <path d="M22 12 C30 12, 30 24, 22 24" stroke="hsl(12, 75%, 55%)" stroke-width="3" fill="none"></path>
+      <path d="M7 4 C7 0, 11 0, 11 4" stroke="hsl(0, 0%, 80%)" stroke-width="1.5" fill="none"
+        style="--op-min:0.5;animation:steam 2.5s ease-in-out 1s infinite"></path>
+      <path d="M13 2 C13 -2, 17 -2, 17 2" stroke="hsl(0, 0%, 80%)" stroke-width="1.5" fill="none"
+        style="--op-min:0.4;animation:steam 3s ease-in-out 1.5s infinite"></path>
+    </g>
+  </g>
+
+  <g style="animation:rise 0.6s cubic-bezier(0.22,1,0.36,1) 0.3s both">
+    <g transform="translate(300, 220)">
+      <rect x="70" y="90" width="60" height="100" rx="8" fill="hsl(220, 45%, 25%)"></rect>
+      <rect x="60" y="170" width="80" height="12" rx="4" fill="hsl(220, 45%, 25%)"></rect>
+      <rect x="95" y="182" width="10" height="40" rx="3" fill="hsl(220, 40%, 30%)"></rect>
+      <rect x="75" y="218" width="50" height="6" rx="3" fill="hsl(220, 40%, 30%)"></rect>
+      <circle cx="80" cy="226" r="4" fill="hsl(220, 35%, 35%)"></circle>
+      <circle cx="120" cy="226" r="4" fill="hsl(220, 35%, 35%)"></circle>
+      <path d="M82 120 L82 168 C82 170 84 172 86 172 L114 172 C116 172 118 170 118 168 L118 120 C118 115 110 108 100 108 C90 108 82 115 82 120Z" fill="hsl(220, 55%, 35%)"></path>
+      <circle cx="100" cy="92" r="18" fill="hsl(25, 55%, 68%)"></circle>
+      <path d="M82 85 C82 70, 118 70, 118 85 C118 78, 112 74, 100 74 C88 74, 82 78, 82 85Z" fill="hsl(30, 25%, 20%)"></path>
+      <rect x="87" y="87" width="11" height="9" rx="3" stroke="hsl(220, 40%, 35%)" stroke-width="1.5" fill="none"></rect>
+      <rect x="102" y="87" width="11" height="9" rx="3" stroke="hsl(220, 40%, 35%)" stroke-width="1.5" fill="none"></rect>
+      <line x1="98" y1="91" x2="102" y2="91" stroke="hsl(220, 40%, 35%)" stroke-width="1.5"></line>
+      <path d="M94 99 C96 102, 104 102, 106 99" stroke="hsl(25, 40%, 50%)" stroke-width="1.5" fill="none"></path>
+      <path d="M82 125 L50 155 L20 160" stroke="hsl(25, 55%, 68%)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M118 125 L140 150 L155 165" stroke="hsl(25, 55%, 68%)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+      <rect x="87" y="168" width="10" height="30" rx="4" fill="hsl(220, 50%, 25%)"></rect>
+      <rect x="103" y="168" width="10" height="30" rx="4" fill="hsl(220, 50%, 25%)"></rect>
+      <rect x="84" y="195" width="16" height="7" rx="3.5" fill="hsl(220, 45%, 20%)"></rect>
+      <rect x="100" y="195" width="16" height="7" rx="3.5" fill="hsl(220, 45%, 20%)"></rect>
+    </g>
+  </g>
+
+  <!-- Cartes flottantes : <g> de position > <g> d'entrée > <g> de dérive -->
+  <g transform="translate(70, 80)">
+    <g class="svg-anim" style="animation:card-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 1s both">
+      <g class="drift svg-anim" style="--dy:-10px;--dur:4s;--delay:1.5s">
+        <rect width="50" height="50" rx="10" fill="hsl(0, 0%, 100%)" filter="drop-shadow(0 3px 10px rgba(0,0,0,0.08))"></rect>
+        <text x="14" y="35" font-size="22" font-family="monospace" font-weight="bold" fill="hsl(12, 80%, 55%)">&lt;/&gt;</text>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(500, 130)">
+    <g class="svg-anim" style="animation:card-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 1.15s both">
+      <g class="drift svg-anim" style="--dy:-8px;--r2:3deg;--dur:6s;--delay:1.65s">
+        <circle cx="22" cy="22" r="22" fill="hsl(0, 0%, 100%)" filter="drop-shadow(0 3px 10px rgba(0,0,0,0.08))"></circle>
+        <g class="svg-anim" style="animation:spin-slow 12s linear 1.65s infinite">
+          <circle cx="22" cy="22" r="10" stroke="hsl(12, 75%, 55%)" stroke-width="3" fill="none"></circle>
+          <circle cx="22" cy="22" r="4" fill="hsl(12, 75%, 55%)"></circle>
+          <rect x="19" y="6" width="6" height="6" rx="1" fill="hsl(12, 75%, 55%)"></rect>
+          <rect x="19" y="32" width="6" height="6" rx="1" fill="hsl(12, 75%, 55%)"></rect>
+          <rect x="6" y="19" width="6" height="6" rx="1" fill="hsl(12, 75%, 55%)"></rect>
+          <rect x="32" y="19" width="6" height="6" rx="1" fill="hsl(12, 75%, 55%)"></rect>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(490, 340)">
+    <g class="svg-anim" style="animation:card-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 1.3s both">
+      <g class="drift svg-anim" style="--dy:-6px;--dur:4s;--delay:1.8s">
+        <rect width="55" height="42" rx="8" fill="hsl(0, 0%, 100%)" filter="drop-shadow(0 3px 10px rgba(0,0,0,0.08))"></rect>
+        <text x="10" y="28" font-size="12" font-family="monospace" font-weight="bold" fill="hsl(120, 50%, 45%)">&gt;_</text>
+      </g>
+    </g>
+  </g>
+
+  <circle class="drift svg-anim" style="--dy:-5px;--dur:4s;--delay:0.5s" cx="60" cy="300" r="5" fill="hsl(12, 80%, 60%)" opacity="0.3"></circle>
+  <circle class="drift svg-anim" style="--dy:-6px;--dur:4s;--delay:1s" cx="540" cy="260" r="4" fill="hsl(50, 75%, 60%)" opacity="0.4"></circle>
+  <circle class="drift svg-anim" style="--dy:-4px;--dur:4s;--delay:2s" cx="520" cy="90" r="6" fill="hsl(12, 80%, 60%)" opacity="0.15"></circle>
+  <rect class="drift svg-anim" style="--r:20deg;--r2:40deg;--dy:-6px;--dur:5s" x="50" y="200" width="12" height="12" rx="2" fill="hsl(50, 75%, 60%)" opacity="0.3"></rect>
+</svg>

@@ -1,0 +1,130 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page, utilisé pour l'URL canonique (ex. "/" ou "/mentions-legales"). */
+  path?: string;
+  /** Empêche l'indexation (utile pour la 404). */
+  noindex?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, noindex = false } = Astro.props;
+
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL("/og-image.png", Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${Astro.site}#organization`,
+      name: "Technowle.",
+      url: Astro.site?.href,
+      logo: ogImage,
+      description:
+        "Agence de développement web et mobile. Sites vitrines, applications web et mobile sur mesure.",
+      email: "contact@technowle.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Pointe-Noire",
+        addressCountry: "CG",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "République du Congo",
+      },
+      sameAs: [],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${Astro.site}#website`,
+      url: Astro.site?.href,
+      name: "Technowle.",
+      inLanguage: "fr-FR",
+      publisher: { "@id": `${Astro.site}#organization` },
+    },
+  ],
+};
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta name="author" content="Technowle." />
+    <meta name="theme-color" content="#141b2a" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph : c'est ce que lisent Facebook, LinkedIn et WhatsApp.
+         Ces robots n'exécutent pas de JavaScript, les balises doivent donc
+         être présentes dans le HTML servi. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Technowle." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Technowle. — Développement web & mobile sur mesure" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+
+    <!-- Posé avant le rendu : les styles d'apparition au scroll ne s'appliquent
+         que si JS tourne, sinon le contenu resterait invisible. -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+
+  <body>
+    <slot />
+
+    <script>
+      // Apparition des sections au scroll — l'équivalent de `whileInView`
+      // de framer-motion, en ~400 octets au lieu de 60 ko de bundle.
+      const revealables = document.querySelectorAll<HTMLElement>(".reveal");
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
+        );
+        revealables.forEach((el) => observer.observe(el));
+      } else {
+        revealables.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

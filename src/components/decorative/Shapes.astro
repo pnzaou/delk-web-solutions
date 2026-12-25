@@ -1,0 +1,147 @@
+---
+/**
+ * Formes décoratives de fond, une déclinaison par section.
+ * La dérive animée reprend celle de l'ancienne version framer-motion
+ * (translation verticale de 6px + léger balancement), mais via les keyframes
+ * CSS `drift` paramétrées par variables.
+ */
+type ShapeType =
+  | "circle"
+  | "ring"
+  | "rounded-square"
+  | "rounded-square-outline"
+  | "half-circle"
+  | "dots"
+  | "arc";
+
+interface Shape {
+  type: ShapeType;
+  size: number;
+  top?: string;
+  bottom?: string;
+  left?: string;
+  right?: string;
+  color: string;
+  opacity?: number;
+  rotate?: number;
+}
+
+const variants: Record<string, Shape[]> = {
+  services: [
+    { type: "ring", size: 180, top: "8%", right: "5%", color: "hsl(12 80% 60%)", opacity: 0.12, rotate: 0 },
+    { type: "rounded-square", size: 40, top: "15%", left: "4%", color: "hsl(220 60% 25%)", opacity: 0.1, rotate: 25 },
+    { type: "circle", size: 90, bottom: "10%", left: "8%", color: "hsl(12 80% 60%)", opacity: 0.08 },
+    { type: "dots", size: 60, bottom: "20%", right: "6%", color: "hsl(220 60% 25%)", opacity: 0.1, rotate: 0 },
+    { type: "arc", size: 120, top: "40%", left: "2%", color: "hsl(12 80% 60%)", opacity: 0.1, rotate: -30 },
+    { type: "rounded-square-outline", size: 55, top: "5%", left: "40%", color: "hsl(220 60% 25%)", opacity: 0.08, rotate: 45 },
+  ],
+  about: [
+    { type: "circle", size: 200, top: "-5%", right: "0%", color: "hsl(12 80% 60%)", opacity: 0.07 },
+    { type: "rounded-square-outline", size: 80, bottom: "15%", right: "8%", color: "hsl(12 80% 60%)", opacity: 0.12, rotate: 15 },
+    { type: "half-circle", size: 100, top: "30%", left: "0%", color: "hsl(220 60% 25%)", opacity: 0.06, rotate: -90 },
+    { type: "ring", size: 60, bottom: "8%", left: "15%", color: "hsl(220 60% 25%)", opacity: 0.1 },
+    { type: "rounded-square", size: 30, top: "12%", left: "30%", color: "hsl(12 80% 60%)", opacity: 0.12, rotate: 60 },
+    { type: "arc", size: 140, bottom: "5%", right: "30%", color: "hsl(220 60% 25%)", opacity: 0.06, rotate: 120 },
+    { type: "dots", size: 50, top: "60%", right: "3%", color: "hsl(12 80% 60%)", opacity: 0.08 },
+  ],
+  projects: [
+    { type: "rounded-square", size: 100, top: "5%", left: "3%", color: "hsl(12 80% 60%)", opacity: 0.08, rotate: 20 },
+    { type: "ring", size: 220, bottom: "0%", right: "-3%", color: "hsl(220 60% 25%)", opacity: 0.06 },
+    { type: "circle", size: 50, top: "20%", right: "12%", color: "hsl(12 80% 60%)", opacity: 0.1 },
+    { type: "arc", size: 90, bottom: "25%", left: "5%", color: "hsl(12 80% 60%)", opacity: 0.1, rotate: 60 },
+    { type: "rounded-square-outline", size: 70, top: "50%", right: "5%", color: "hsl(220 60% 25%)", opacity: 0.08, rotate: -20 },
+    { type: "half-circle", size: 80, bottom: "10%", left: "40%", color: "hsl(220 60% 25%)", opacity: 0.05, rotate: 0 },
+  ],
+  contact: [
+    { type: "circle", size: 160, top: "-8%", left: "-4%", color: "hsl(12 80% 60%)", opacity: 0.07 },
+    { type: "rounded-square-outline", size: 90, top: "10%", right: "3%", color: "hsl(220 60% 25%)", opacity: 0.08, rotate: 35 },
+    { type: "ring", size: 100, bottom: "10%", left: "10%", color: "hsl(12 80% 60%)", opacity: 0.1 },
+    { type: "dots", size: 55, top: "35%", left: "2%", color: "hsl(220 60% 25%)", opacity: 0.08 },
+    { type: "rounded-square", size: 35, bottom: "20%", right: "15%", color: "hsl(12 80% 60%)", opacity: 0.12, rotate: 50 },
+    { type: "arc", size: 180, bottom: "-5%", right: "-2%", color: "hsl(220 60% 25%)", opacity: 0.05, rotate: -45 },
+  ],
+  footer: [
+    { type: "ring", size: 150, top: "10%", right: "8%", color: "hsl(40 33% 98%)", opacity: 0.06 },
+    { type: "rounded-square", size: 45, bottom: "25%", left: "5%", color: "hsl(12 80% 60%)", opacity: 0.08, rotate: 30 },
+    { type: "arc", size: 100, top: "20%", left: "15%", color: "hsl(40 33% 98%)", opacity: 0.05, rotate: 90 },
+    { type: "circle", size: 30, bottom: "40%", right: "20%", color: "hsl(12 80% 60%)", opacity: 0.1 },
+    { type: "half-circle", size: 70, bottom: "5%", right: "5%", color: "hsl(40 33% 98%)", opacity: 0.04, rotate: 180 },
+  ],
+};
+
+interface Props {
+  variant: keyof typeof variants;
+}
+
+const { variant } = Astro.props;
+const shapes = variants[variant] ?? [];
+
+/** Styles propres au type de forme, calqués sur l'ancien ShapeElement. */
+function shapeStyle(shape: Shape): string {
+  const { type, size, color } = shape;
+  switch (type) {
+    case "circle":
+      return `border-radius:50%;background-color:${color};`;
+    case "ring":
+      return `border-radius:50%;border:${Math.max(2, size * 0.06)}px solid ${color};`;
+    case "rounded-square":
+      return `border-radius:${size * 0.25}px;background-color:${color};`;
+    case "rounded-square-outline":
+      return `border-radius:${size * 0.25}px;border:${Math.max(2, size * 0.05)}px solid ${color};`;
+    case "half-circle":
+      return `height:${size / 2}px;border-radius:${size}px ${size}px 0 0;background-color:${color};`;
+    case "arc":
+      return `border-radius:50%;border:${Math.max(2, size * 0.06)}px solid ${color};border-bottom-color:transparent;border-right-color:transparent;`;
+    case "dots":
+      return "";
+  }
+}
+
+function baseStyle(shape: Shape, index: number): string {
+  const rotate = shape.rotate ?? 0;
+  const duration = 8 + index * 2;
+  const delay = index * 0.8;
+  const position = [
+    shape.top !== undefined ? `top:${shape.top};` : "",
+    shape.bottom !== undefined ? `bottom:${shape.bottom};` : "",
+    shape.left !== undefined ? `left:${shape.left};` : "",
+    shape.right !== undefined ? `right:${shape.right};` : "",
+  ].join("");
+
+  return [
+    "position:absolute;pointer-events:none;",
+    `width:${shape.size}px;height:${shape.size}px;`,
+    position,
+    `opacity:${shape.opacity ?? 0.15};`,
+    `--r:${rotate}deg;--r2:${rotate + 3}deg;--dy:-6px;`,
+    `--dur:${duration}s;--delay:${delay}s;`,
+    shapeStyle(shape),
+  ].join("");
+}
+
+function dotsLayout(size: number): { dotSize: number; gap: number } {
+  const dotSize = Math.max(4, size * 0.12);
+  const cols = 3;
+  return { dotSize, gap: (size - cols * dotSize) / (cols - 1) };
+}
+---
+
+{
+  shapes.map((shape, index) =>
+    shape.type === "dots" ? (
+      <div
+        class="drift"
+        aria-hidden="true"
+        style={`${baseStyle(shape, index)}display:grid;grid-template-columns:repeat(3, ${dotsLayout(shape.size).dotSize}px);gap:${dotsLayout(shape.size).gap}px;`}
+      >
+        {Array.from({ length: 9 }).map(() => (
+          <div
+            style={`width:${dotsLayout(shape.size).dotSize}px;height:${dotsLayout(shape.size).dotSize}px;border-radius:50%;background-color:${shape.color};`}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="drift" aria-hidden="true" style={baseStyle(shape, index)} />
+    ),
+  )
+}

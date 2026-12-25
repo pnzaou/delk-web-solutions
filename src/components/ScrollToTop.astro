@@ -1,0 +1,35 @@
+---
+import Icon from "@/components/Icon.astro";
+
+// Le bouton est toujours dans le DOM : il est masqué en CSS plutôt que monté
+// puis démonté, ce qui évite un reflow à chaque passage du seuil.
+---
+
+<button
+  type="button"
+  id="scroll-top"
+  aria-label="Remonter en haut"
+  title="Remonter en haut"
+  class="scroll-top fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 h-12 w-12 inline-flex items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg hover:bg-accent/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background [&_svg]:size-4"
+>
+  <Icon name="arrow-up" />
+</button>
+
+<script>
+  const button = document.getElementById("scroll-top");
+
+  if (button) {
+    const sync = () => button.classList.toggle("is-visible", window.scrollY > 300);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+
+    button.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
+  }
+</script>

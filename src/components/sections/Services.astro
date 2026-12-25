@@ -1,0 +1,64 @@
+---
+import Icon from "@/components/Icon.astro";
+import type { IconName } from "@/components/icons";
+import Shapes from "@/components/decorative/Shapes.astro";
+
+const services: { icon: IconName; title: string; description: string }[] = [
+  {
+    icon: "globe",
+    title: "Sites Web",
+    description:
+      "Sites vitrines modernes et performants qui captent l'attention et convertissent vos visiteurs.",
+  },
+  {
+    icon: "smartphone",
+    title: "Applications Mobile",
+    description:
+      "Apps iOS et Android natives ou cross-platform, fluides et intuitives pour vos utilisateurs.",
+  },
+  {
+    icon: "code",
+    title: "Applications Web",
+    description:
+      "Plateformes web sur mesure, robustes et scalables pour digitaliser vos processus métier.",
+  },
+  {
+    icon: "palette",
+    title: "UI/UX Design",
+    description:
+      "Interfaces utilisateur élégantes pensées pour offrir la meilleure expérience à vos clients.",
+  },
+];
+---
+
+<section id="services" class="relative py-24 bg-background overflow-hidden">
+  <Shapes variant="services" />
+  <div class="container">
+    <div class="reveal text-center max-w-2xl mx-auto mb-16">
+      <span class="text-accent font-semibold text-sm tracking-wide uppercase">Nos Services</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
+        Des solutions complètes pour votre présence digitale
+      </h2>
+      <p class="text-muted-foreground text-lg">
+        De la conception à la mise en production, nous vous accompagnons à chaque étape.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        services.map((service, i) => (
+          <div
+            class="reveal group p-8 rounded-xl bg-card border border-border hover:border-accent/30 transition-all duration-300 hover:shadow-lg"
+            style={`--reveal-delay:${i * 0.1}s`}
+          >
+            <div class="w-14 h-14 rounded-lg bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
+              <Icon name={service.icon} class="w-7 h-7 text-accent" />
+            </div>
+            <h3 class="text-xl font-bold text-foreground mb-3">{service.title}</h3>
+            <p class="text-muted-foreground leading-relaxed">{service.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

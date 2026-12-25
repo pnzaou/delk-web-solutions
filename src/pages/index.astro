@@ -1,0 +1,26 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Services from "@/components/sections/Services.astro";
+import About from "@/components/sections/About.astro";
+import Projects from "@/components/sections/Projects.astro";
+import Contact from "@/components/sections/Contact.astro";
+import Footer from "@/components/sections/Footer.astro";
+import ScrollToTop from "@/components/ScrollToTop.astro";
+---
+
+<BaseLayout
+  title="Technowle. — Développement Web & Mobile sur mesure"
+  description="Technowle. conçoit des sites web, applications mobiles et solutions digitales performantes. Votre partenaire de confiance pour vos projets numériques."
+  path="/"
+>
+  <main>
+    <Hero />
+    <Services />
+    <About />
+    <Projects />
+    <Contact />
+  </main>
+  <Footer />
+  <ScrollToTop />
+</BaseLayout>

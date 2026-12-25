@@ -1,0 +1,56 @@
+---
+/**
+ * Reprend les variantes de l'ancien composant shadcn/ui, sans cva ni React :
+ * rend un <a> si `href` est fourni, sinon un <button>.
+ */
+interface Props {
+  variant?: "default" | "hero" | "hero-outline";
+  size?: "default" | "sm" | "lg" | "icon";
+  href?: string;
+  type?: "button" | "submit";
+  id?: string;
+  class?: string;
+  "aria-label"?: string;
+  title?: string;
+}
+
+const {
+  variant = "default",
+  size = "default",
+  href,
+  type = "button",
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
+
+const variants = {
+  default: "bg-primary text-primary-foreground hover:bg-primary/90",
+  hero: "bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg",
+  "hero-outline":
+    "border-2 border-hero-foreground/30 text-hero-foreground hover:bg-hero-foreground/10 font-semibold",
+};
+
+const sizes = {
+  default: "h-10 px-4 py-2",
+  sm: "h-9 rounded-md px-3",
+  lg: "h-11 rounded-md px-8",
+  icon: "h-10 w-10",
+};
+
+const classes = [base, variants[variant], sizes[size], className].filter(Boolean).join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}
