@@ -13,3 +13,12 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+Object.defineProperty(globalThis, "IntersectionObserver", {
+  writable: true,
+  value: class IntersectionObserverMock {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+});

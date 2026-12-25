@@ -1,68 +1,53 @@
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import ServicesSection from "@/components/ServicesSection";
-import PortfolioSection from "@/components/PortfolioSection";
-import TechSection from "@/components/TechSection";
-import WhySection from "@/components/WhySection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import { useEffect } from "react";
+import Hero from "@/components/sections/Hero";
+import Services from "@/components/sections/Services";
+import About from "@/components/sections/About";
+import Projects from "@/components/sections/Projects";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/sections/Footer";
+import ScrollToTop from "@/components/ScrollToTop";
+import { Helmet } from "react-helmet-async";
 
 const Index = () => {
-  useEffect(() => {
-    document.title = "Technowle — Agence de développement web & mobile";
-
-    const setMeta = (name: string, content: string, property?: boolean) => {
-      const attr = property ? "property" : "name";
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.content = content;
-    };
-
-    setMeta("description", "Technowle conçoit vos applications web, applications mobiles et sites internet. Agence de développement de solutions digitales sur mesure.");
-    setMeta("keywords", "développement web, application mobile, site internet, agence digitale, Technowle, développement sur mesure");
-    setMeta("og:title", "Technowle — Agence de développement web & mobile", true);
-    setMeta("og:description", "Applications web, apps mobiles, sites vitrines — Technowle transforme vos idées en produits performants.", true);
-    setMeta("og:type", "website", true);
-    setMeta("twitter:card", "summary_large_image");
-    setMeta("twitter:title", "Technowle — Agence de développement web & mobile");
-    setMeta("twitter:description", "Applications web, apps mobiles, sites vitrines — Technowle transforme vos idées en produits performants.");
-
-    const jsonLd = document.createElement("script");
-    jsonLd.type = "application/ld+json";
-    jsonLd.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "Technowle",
-      description: "Agence de développement d'applications web, mobiles et de sites internet.",
-      url: window.location.origin,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        availableLanguage: "French",
-      },
-      sameAs: [],
-    });
-    document.head.appendChild(jsonLd);
-
-    return () => { jsonLd.remove(); };
-  }, []);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Technowle.",
+    "url": "https://technowle.com",
+    "description": "Agence de développement web et mobile. Sites vitrines, applications web et mobile sur mesure.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pointe-Noire",
+      "addressCountry": "CG"
+    },
+    "sameAs": []
+  };
 
   return (
-    <main>
-      <Navbar />
-      <HeroSection />
-      <ServicesSection />
-      <PortfolioSection />
-      <TechSection />
-      <WhySection />
-      <ContactSection />
+    <>
+      <Helmet>
+        <title>Technowle. — Développement Web & Mobile sur mesure</title>
+        <meta name="description" content="Technowle. conçoit des sites web, applications mobiles et solutions digitales performantes. Votre partenaire de confiance pour vos projets numériques." />
+        <meta name="keywords" content="développement web, application mobile, site vitrine, agence digitale, Technowle., solutions web" />
+        <link rel="canonical" href="https://technowle.com" />
+        <meta property="og:title" content="Technowle. — Développement Web & Mobile sur mesure" />
+        <meta property="og:description" content="Technowle. conçoit des sites web, applications mobiles et solutions digitales performantes." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://technowle.com" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Technowle. — Développement Web & Mobile" />
+        <meta name="twitter:description" content="Agence de développement web et mobile. Solutions digitales sur mesure." />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      </Helmet>
+      <main>
+        <Hero />
+        <Services />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+      <ScrollToTop />
+    </>
   );
 };
 
