@@ -1,20 +1,20 @@
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { ProjectsShapes } from "@/components/decorative/SectionShapes";
-import talanaImage from "@/assets/talana-accueil.webp.asset.json";
-import stockproxImage from "@/assets/stockprox.png.asset.json";
+import talanaImage from "@/assets/talana-accueil.webp";
+import stockproxImage from "@/assets/stockprox-accueil.webp";
 
 const projects = [
   {
     title: "Talana",
     category: "Application de rencontre",
-    image: talanaImage.url,
+    image: talanaImage,
     url: "https://www.talana.love/",
   },
   {
     title: "StockProx",
     category: "Plateforme SaaS",
-    image: stockproxImage.url,
+    image: stockproxImage,
     url: "https://www.stockprox.com/",
   },
 ];
