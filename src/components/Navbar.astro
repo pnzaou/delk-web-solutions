@@ -15,23 +15,23 @@ const links = [
   class="group fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5 [&.is-scrolled]:bg-background/95 [&.is-scrolled]:backdrop-blur-md [&.is-scrolled]:shadow-md [&.is-scrolled]:py-3"
 >
   <div class="container flex items-center justify-between">
-    <!-- Chaque déclinaison est posée sur le fond de sa propre couleur : la
-         plaque se fond dedans et seul le lettrage ressort, comme le faisait le
-         texte d'origine (blanc sur le hero orange, marine sur le crème). -->
+    <!-- Les déclinaisons sans plaque : seul le lettrage ressort, posé
+         directement sur le fond de la nav (blanc sur le hero orange, marine sur
+         le crème une fois scrollé). -->
     <a href="/" class="flex items-center" aria-label="Technowle., retour à l'accueil">
       <img
-        src="/logo/technowle-logo-orange.svg"
+        src="/logo/technowle-logo-orange-sans-fond.svg"
         alt=""
-        width="800"
-        height="240"
-        class="h-10 w-auto group-[.is-scrolled]:hidden"
+        width="497"
+        height="84"
+        class="h-7 w-auto group-[.is-scrolled]:hidden"
       />
       <img
-        src="/logo/technowle-logo-blanc.svg"
+        src="/logo/technowle-logo-blanc-sans-fond.svg"
         alt=""
-        width="800"
-        height="240"
-        class="h-10 w-auto hidden group-[.is-scrolled]:block"
+        width="497"
+        height="84"
+        class="h-7 w-auto hidden group-[.is-scrolled]:block"
       />
     </a>
 
