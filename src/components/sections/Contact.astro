@@ -42,9 +42,12 @@ const inputClass =
         </div>
       </div>
 
+      <!-- `scroll-mt` dégage la hauteur de la nav fixe : le bouton « Nous
+           contacter » du hero pointe ici, le haut du formulaire ne doit pas
+           passer dessous. -->
       <form
         id="contact-form"
-        class="reveal bg-card rounded-2xl p-8 border border-border shadow-sm"
+        class="reveal scroll-mt-24 bg-card rounded-2xl p-8 border border-border shadow-sm"
         style="--reveal-delay:0.2s"
         novalidate
       >
