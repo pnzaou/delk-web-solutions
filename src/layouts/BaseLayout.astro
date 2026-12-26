@@ -63,6 +63,10 @@ const jsonLd = {
 
     <meta name="author" content="Technowle." />
     <meta name="theme-color" content="#141b2a" />
+    <!-- Safari (iOS compris) et plusieurs agrégateurs vont chercher
+         /favicon.ico sans lire le HTML : sans ce fichier ils gardent l'icône
+         qu'ils ont en cache pour le domaine. -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/logo/technowle-icone.svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
