@@ -15,11 +15,23 @@ const links = [
   class="group fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5 [&.is-scrolled]:bg-background/95 [&.is-scrolled]:backdrop-blur-md [&.is-scrolled]:shadow-md [&.is-scrolled]:py-3"
 >
   <div class="container flex items-center justify-between">
-    <a
-      href="/"
-      class="text-2xl font-display font-bold transition-colors duration-300 text-accent-foreground group-[.is-scrolled]:text-accent"
-    >
-      Technowle.
+    <!-- Deux déclinaisons du logo : la plaque blanche se détache sur l'orange
+         du hero, la plaque orange sur le fond crème une fois la barre scrollée. -->
+    <a href="/" class="flex items-center" aria-label="Technowle., retour à l'accueil">
+      <img
+        src="/logo/technowle-logo-blanc.svg"
+        alt=""
+        width="800"
+        height="240"
+        class="h-10 w-auto group-[.is-scrolled]:hidden"
+      />
+      <img
+        src="/logo/technowle-logo-orange.svg"
+        alt=""
+        width="800"
+        height="240"
+        class="h-10 w-auto hidden group-[.is-scrolled]:block"
+      />
     </a>
 
     <div class="hidden md:flex items-center gap-8">

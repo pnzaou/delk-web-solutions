@@ -12,7 +12,7 @@ robots des réseaux sociaux (qui, eux, n'exécutent pas de JS).
 
 ## Développement
 
-Il faut Node.js et npm — [installation via nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Il faut Node.js et npm, [installation via nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 npm install
@@ -43,12 +43,12 @@ PUBLIC_SUPABASE_PROJECT_ID=
 ```
 src/
   pages/        une page = une route (index.astro, 404.astro)
-  layouts/      BaseLayout.astro — <head>, métadonnées SEO, JSON-LD
+  layouts/      BaseLayout.astro : <head>, métadonnées SEO, JSON-LD
   components/
     sections/   les six sections de la page d'accueil
     decorative/ formes de fond animées en CSS
     illustrations/
-  styles/       global.css — thème Tailwind et animations
+  styles/       global.css : thème Tailwind et animations
 supabase/       edge function du formulaire de contact (Deno)
 drizzle/        schéma de la table contact_submissions
 ```

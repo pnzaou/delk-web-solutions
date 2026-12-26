@@ -16,7 +16,7 @@ const meta = (selector: string) =>
 describe("référencement", () => {
   it("expose le titre et la description dans le HTML servi", () => {
     expect(doc.querySelector("title")?.textContent).toBe(
-      "Technowle. — Développement Web & Mobile sur mesure",
+      "Technowle. Développement Web & Mobile sur mesure",
     );
     expect(meta('meta[name="description"]')).toContain("Technowle. conçoit des sites web");
   });
