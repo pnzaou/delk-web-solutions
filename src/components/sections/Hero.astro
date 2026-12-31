@@ -2,6 +2,9 @@
 import Navbar from "@/components/Navbar.astro";
 import Icon from "@/components/Icon.astro";
 import HeroIllustration from "@/components/illustrations/HeroIllustration.astro";
+import { getLocale, useTranslations } from "@/i18n";
+
+const t = useTranslations(getLocale(Astro.url));
 
 // Chaque blob reprend l'animation framer-motion d'origine, traduite en
 // variables de la keyframe `drift` : --dx/--dy (translation), --s (échelle),
@@ -91,24 +94,25 @@ const blobs = [
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       <div class="enter-up">
         <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-foreground leading-tight mb-6">
-          Agence de<br />développement<br /><span class="text-accent">web &amp; mobile</span>
+          {t.hero.title.before.map((line) => (<Fragment>{line}<br /></Fragment>))}<span
+            class="text-accent">{t.hero.title.accent}</span
+          >{t.hero.title.after.map((line) => (<Fragment><br />{line}</Fragment>))}
         </h1>
         <p class="text-muted-foreground text-base max-w-sm mb-3 leading-relaxed">
-          Applications web, mobile et sites vitrines sur mesure. Nous transformons vos idées en
-          solutions digitales performantes.
+          {t.hero.description}
         </p>
         <a
           href="#services"
           class="text-accent text-sm font-medium hover:underline mb-8 inline-flex items-center gap-2"
         >
-          En savoir plus <Icon name="arrow-right" class="h-4 w-4" />
+          {t.hero.learnMore} <Icon name="arrow-right" class="h-4 w-4" />
         </a>
         <div class="flex flex-wrap items-center gap-4 mt-4">
           <a
             href="#contact-form"
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 h-11 text-sm font-semibold shadow-lg ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent text-accent-foreground hover:bg-accent/90"
           >
-            Nous contacter
+            {t.hero.cta}
           </a>
         </div>
       </div>

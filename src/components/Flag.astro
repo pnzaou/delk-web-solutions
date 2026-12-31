@@ -1,0 +1,26 @@
+---
+import { flagShapes, type FlagName } from "@/components/flags";
+
+interface Props {
+  name: FlagName;
+  /**
+   * Suffixe des identifiants internes au SVG. À changer si deux fois le même
+   * drapeau doit cohabiter sur une page, pour ne pas dupliquer un `id`.
+   */
+  uid?: string;
+  class?: string;
+}
+
+const { name, uid = `flag-${name}`, class: className = "" } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 60 60"
+  width="60"
+  height="60"
+  fill="none"
+  class={className}
+  aria-hidden="true"
+  set:html={flagShapes[name](uid)}
+/>

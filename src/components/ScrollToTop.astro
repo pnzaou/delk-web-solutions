@@ -1,15 +1,17 @@
 ---
 import Icon from "@/components/Icon.astro";
+import { getLocale, useTranslations } from "@/i18n";
 
 // Le bouton est toujours dans le DOM : il est masqué en CSS plutôt que monté
 // puis démonté, ce qui évite un reflow à chaque passage du seuil.
+const t = useTranslations(getLocale(Astro.url));
 ---
 
 <button
   type="button"
   id="scroll-top"
-  aria-label="Remonter en haut"
-  title="Remonter en haut"
+  aria-label={t.common.scrollTop}
+  title={t.common.scrollTop}
   class="scroll-top fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 h-12 w-12 inline-flex items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg hover:bg-accent/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background [&_svg]:size-4"
 >
   <Icon name="arrow-up" />

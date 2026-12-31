@@ -1,19 +1,34 @@
 ---
 import "@/styles/global.css";
+import { defaultLocale, getLocale, locales, localizePath, useTranslations } from "@/i18n";
 
 interface Props {
   title: string;
   description: string;
-  /** Chemin de la page, utilisé pour l'URL canonique (ex. "/" ou "/mentions-legales"). */
-  path?: string;
+  /** Route sans préfixe de langue (ex. "/" ou "/404") : la langue courante y est
+      ajoutée pour l'URL canonique, les autres pour les liens `alternate`. */
+  path: string;
   /** Empêche l'indexation (utile pour la 404). */
   noindex?: boolean;
 }
 
-const { title, description, path = Astro.url.pathname, noindex = false } = Astro.props;
+const { title, description, path, noindex = false } = Astro.props;
 
-const canonical = new URL(path, Astro.site).href;
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+
+const canonical = new URL(localizePath(path, locale), Astro.site).href;
 const ogImage = new URL("/og-image.png", Astro.site).href;
+
+// Chaque page déclare toutes ses traductions : sans ces liens, Google traite
+// les deux versions comme du contenu dupliqué au lieu de servir la bonne langue.
+const alternates = locales.map((alternate) => ({
+  locale: alternate,
+  href: new URL(localizePath(path, alternate), Astro.site).href,
+}));
+
+/** Version servie aux robots qui ne reconnaissent aucune des langues déclarées. */
+const defaultHref = new URL(localizePath(path, defaultLocale), Astro.site).href;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -24,8 +39,7 @@ const jsonLd = {
       name: "Technowle.",
       url: Astro.site?.href,
       logo: ogImage,
-      description:
-        "Agence de développement web et mobile. Sites vitrines, applications web et mobile sur mesure.",
+      description: t.meta.organizationDescription,
       email: "contact@technowle.com",
       address: {
         "@type": "PostalAddress",
@@ -43,14 +57,14 @@ const jsonLd = {
       "@id": `${Astro.site}#website`,
       url: Astro.site?.href,
       name: "Technowle.",
-      inLanguage: "fr-FR",
+      inLanguage: t.meta.htmlLang,
       publisher: { "@id": `${Astro.site}#organization` },
     },
   ],
 };
 ---
 
-<html lang="fr">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -60,6 +74,13 @@ const jsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+
+    {
+      alternates.map((alternate) => (
+        <link rel="alternate" hreflang={alternate.locale} href={alternate.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={defaultHref} />
 
     <meta name="author" content="Technowle." />
     <meta name="theme-color" content="#141b2a" />
@@ -77,14 +98,21 @@ const jsonLd = {
          être présentes dans le HTML servi. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Technowle." />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    {
+      locales
+        .filter((alternate) => alternate !== locale)
+        .map((alternate) => (
+          <meta property="og:locale:alternate" content={useTranslations(alternate).meta.ogLocale} />
+        ))
+    }
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Technowle. Développement web & mobile sur mesure" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

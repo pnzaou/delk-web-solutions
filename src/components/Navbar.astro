@@ -2,23 +2,28 @@
 // L'état « scrollé » était un useState + useEffect. Ici une classe est posée
 // sur la <nav> par un script de quelques lignes, et toutes les variations de
 // style en découlent via les variantes `group-[.is-scrolled]:` de Tailwind.
-const links = [
-  { href: "/", label: "Accueil" },
-  { href: "#about", label: "À propos" },
-  { href: "#services", label: "Services" },
-  { href: "#contact", label: "Contact" },
-];
+import Icon from "@/components/Icon.astro";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
+import { getLocale, localizePath, useTranslations } from "@/i18n";
+
+const locale = getLocale(Astro.url);
+const t = useTranslations(locale);
+
+// Les ancres (« #about ») sont valables sur les deux pages ; seuls les chemins
+// réels doivent être préfixés par la langue.
+const href = (target: string) =>
+  target.startsWith("#") ? target : localizePath(target, locale);
 ---
 
 <nav
   id="site-nav"
   class="group fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5 [&.is-scrolled]:bg-background/95 [&.is-scrolled]:backdrop-blur-md [&.is-scrolled]:shadow-md [&.is-scrolled]:py-3"
 >
-  <div class="container flex items-center justify-between">
+  <div class="container flex items-center justify-between gap-4">
     <!-- Les déclinaisons sans plaque : seul le lettrage ressort, posé
          directement sur le fond de la nav (blanc sur le hero orange, marine sur
          le crème une fois scrollé). -->
-    <a href="/" class="flex items-center" aria-label="Technowle., retour à l'accueil">
+    <a href={href("/")} class="flex items-center" aria-label={t.nav.logoAria}>
       <img
         src="/logo/technowle-logo-orange-sans-fond.svg"
         alt=""
@@ -37,9 +42,9 @@ const links = [
 
     <div class="hidden md:flex items-center gap-8">
       {
-        links.map((link) => (
+        t.nav.links.map((link) => (
           <a
-            href={link.href}
+            href={href(link.href)}
             class="transition-colors text-sm font-medium text-accent-foreground/80 hover:text-accent-foreground group-[.is-scrolled]:text-foreground group-[.is-scrolled]:hover:text-accent"
           >
             {link.label}
@@ -48,12 +53,20 @@ const links = [
       }
     </div>
 
-    <a
-      href="#contact"
-      class="hidden md:inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 h-9 text-sm font-semibold shadow-lg ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent text-accent-foreground hover:bg-accent/90 group-[.is-scrolled]:bg-primary group-[.is-scrolled]:text-primary-foreground group-[.is-scrolled]:hover:bg-primary/90 group-[.is-scrolled]:shadow-none group-[.is-scrolled]:font-medium"
-    >
-      Démarrer
-    </a>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <LanguageSwitcher current={locale} label={t.nav.languageLabel} />
+
+      <!-- Sur mobile le libellé ne tient pas à côté du logo et du sélecteur de
+           langue : le bouton devient un rond avec un combiné, et le texte reste
+           dans le DOM pour les lecteurs d'écran. -->
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full h-9 w-9 md:w-auto md:px-6 text-sm font-semibold shadow-lg ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 bg-accent text-accent-foreground hover:bg-accent/90 group-[.is-scrolled]:bg-primary group-[.is-scrolled]:text-primary-foreground group-[.is-scrolled]:hover:bg-primary/90 group-[.is-scrolled]:shadow-none group-[.is-scrolled]:font-medium"
+      >
+        <Icon name="phone" class="h-4 w-4 md:hidden" />
+        <span class="sr-only md:not-sr-only">{t.nav.cta}</span>
+      </a>
+    </div>
   </div>
 </nav>
 

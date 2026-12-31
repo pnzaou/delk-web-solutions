@@ -1,0 +1,53 @@
+---
+import Flag from "@/components/Flag.astro";
+import type { FlagName } from "@/components/flags";
+import { locales, localeNames, localizePath, type Locale } from "@/i18n";
+
+interface Props {
+  /** Langue servie par la page courante. */
+  current: Locale;
+  /** Route sans préfixe de langue, pour pointer vers sa traduction (ex. "/"). */
+  path?: string;
+  /** Libellé du groupe, dans la langue de la page. */
+  label: string;
+  class?: string;
+}
+
+const { current, path = "/", label, class: className = "" } = Astro.props;
+
+// Le choix du drapeau est une affaire d'interface : `src/i18n` ne connaît que
+// les langues, c'est ici qu'on décide de ce qu'on dessine.
+const flags: Record<Locale, FlagName> = { fr: "fr", en: "gb" };
+---
+
+<!-- Deux liens vers deux pages réellement générées : changer de langue est une
+     navigation, pas un état JavaScript à restaurer. -->
+<div
+  role="group"
+  aria-label={label}
+  class:list={[
+    "inline-flex items-center gap-1 rounded-full p-1 ring-1 ring-inset ring-accent-foreground/30 group-[.is-scrolled]:ring-border",
+    className,
+  ]}
+>
+  {
+    locales.map((locale) => (
+      <a
+        href={localizePath(path, locale)}
+        hreflang={locale}
+        lang={locale}
+        title={localeNames[locale]}
+        aria-current={locale === current ? "true" : undefined}
+        class:list={[
+          "block h-6 w-6 overflow-hidden rounded-full ring-offset-2 ring-offset-accent transition duration-200 group-[.is-scrolled]:ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          locale === current
+            ? "ring-2 ring-accent-foreground group-[.is-scrolled]:ring-accent"
+            : "opacity-60 saturate-50 hover:opacity-100 hover:saturate-100",
+        ]}
+      >
+        <Flag name={flags[locale]} class="h-full w-full" />
+        <span class="sr-only">{localeNames[locale]}</span>
+      </a>
+    ))
+  }
+</div>
