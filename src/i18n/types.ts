@@ -46,6 +46,8 @@ export interface HeroDictionary {
   description: string;
   learnMore: string;
   cta: string;
+  /** Texte alternatif de l'illustration du bureau. */
+  illustrationAlt: string;
 }
 
 export type ServiceKey = "websites" | "mobileApps" | "webApps" | "design";

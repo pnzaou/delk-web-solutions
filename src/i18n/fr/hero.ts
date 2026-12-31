@@ -10,4 +10,6 @@ export const hero: HeroDictionary = {
     "Applications web, mobile et sites vitrines sur mesure. Nous transformons vos idées en solutions digitales performantes.",
   learnMore: "En savoir plus",
   cta: "Nous contacter",
+  illustrationAlt:
+    "Bureau vu d'en haut : deux mains écrivent du code sur un ordinateur portable, entre un croquis et une application mobile",
 };
