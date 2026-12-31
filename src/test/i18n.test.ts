@@ -20,7 +20,8 @@ describe("bilingue", () => {
     expect(en.documentElement.getAttribute("lang")).toBe("en");
 
     // Les dictionnaires sont consommés au build : rien n'est chargé ensuite.
-    expect(en.querySelectorAll("script[src]")).toHaveLength(0);
+    // Le seul script externe est le chargeur de l'illustration 3D du hero.
+    expect(en.querySelectorAll('script[src]:not([src*="HeroIllustration"])')).toHaveLength(0);
     expect(text(en)).toContain("Let's talk about your project");
     expect(text(fr)).toContain("Parlons de votre projet");
   });

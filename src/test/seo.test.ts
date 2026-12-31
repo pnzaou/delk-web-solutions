@@ -61,7 +61,22 @@ describe("référencement", () => {
     );
   });
 
-  it("n'envoie aucun fichier JavaScript externe", () => {
-    expect(doc.querySelectorAll("script[src]")).toHaveLength(0);
+  it("n'envoie comme JavaScript externe que le chargeur de l'illustration 3D", () => {
+    const sources = [...doc.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")!);
+    expect(sources).toHaveLength(1);
+    expect(sources[0]).toContain("HeroIllustration");
+    // three.js doit rester derrière l'import() conditionnel : ni dans le
+    // chargeur, ni préchargé par la page.
+    expect(readFileSync(`dist${sources[0]}`).byteLength).toBeLessThan(5_000);
+    expect(doc.querySelectorAll('link[rel="modulepreload"]')).toHaveLength(0);
+  });
+
+  it("sert l'illustration du hero en image, sans dépendre de WebGL", () => {
+    const image = doc.querySelector("[data-hero-scene] img");
+    expect(image?.getAttribute("alt")).toContain("Bureau vu d'en haut");
+    // Masquée sous 1024 px, elle ne doit pas y être téléchargée.
+    const source = doc.querySelector("[data-hero-scene] source");
+    expect(source?.getAttribute("media")).toBe("(min-width: 1024px)");
+    expect(source?.getAttribute("srcset")).toContain("hero-bureau");
   });
 });

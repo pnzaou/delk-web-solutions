@@ -10,6 +10,10 @@ Le site est entièrement pré-rendu en HTML au build : aucun contenu ne dépend 
 JavaScript côté navigateur, ce qui le rend lisible par Google comme par les
 robots des réseaux sociaux (qui, eux, n'exécutent pas de JS).
 
+Seule exception, purement décorative : sur grand écran, l'illustration du hero
+est une image fixe remplacée après le chargement par la même scène animée avec
+three.js (`src/components/illustrations/hero-scene.ts`).
+
 ## Développement
 
 Il faut Node.js et npm, [installation via nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
